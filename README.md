@@ -9,7 +9,7 @@
 ![Responsive Web Design](https://img.shields.io/badge/Responsive-Web%20Design-0ea5e9)
 ![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel)
 
-## English overview
+## English Overview
 
 An interactive music encyclopedia built around a JSON knowledge base. Visitors can explore artists, genres, decades, DJs, and festivals through a web interface.
 
