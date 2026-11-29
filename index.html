@@ -12,11 +12,11 @@
       <h1>Enciclopédia Musical</h1>
       <p class="subtitulo">Pesquisa Inteligente</p>
     </div>
-    <div id="caixa-busca">
-        <input id="campo-busca" type="text" placeholder="Digite uma década, um estilo ou uma banda">
-        <button id="botao-busca" onclick="iniciarBusca()">Buscar</button>
-        <button id="botao-limpar" onclick="limparBusca()">Limpar</button>
-    </div>
+    <form id="caixa-busca">
+        <input id="campo-busca" type="search" aria-label="Pesquisar na enciclopédia musical" placeholder="Digite uma década, um estilo ou uma banda">
+        <button id="botao-busca" type="submit">Buscar</button>
+        <button id="botao-limpar" type="button">Limpar</button>
+    </form>
   </header>
   
   <main>
