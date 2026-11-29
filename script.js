@@ -1,76 +1,109 @@
 let dados = [];
 const secaoResultados = document.querySelector('#resultados-busca');
+const campoBusca = document.getElementById('campo-busca');
 
-// Carrega os dados do JSON assim que a página é carregada
-window.onload = async () => {
+async function carregarDados() {
     try {
-        const resposta = await fetch("data.json");
+        const resposta = await fetch('data.json');
+        if (!resposta.ok) {
+            throw new Error(`Erro HTTP: ${resposta.status}`);
+        }
         dados = await resposta.json();
     } catch (error) {
-        console.error("Erro ao carregar os dados:", error);
-        secaoResultados.innerHTML = "<p>Não foi possível carregar os dados. Tente novamente mais tarde.</p>";
+        console.error('Erro ao carregar os dados:', error);
+        secaoResultados.textContent = 'Não foi possível carregar os dados. Tente novamente mais tarde.';
     }
-};
+}
 
 function iniciarBusca() {
-    const termoBusca = document.getElementById('campo-busca').value.toLowerCase();
+    const termo = campoBusca.value.trim().toLowerCase();
 
-    if (!termoBusca) {
-        secaoResultados.innerHTML = '';
+    if (!termo) {
+        secaoResultados.replaceChildren();
         return;
     }
 
+    const buscaDecada = /^(?:anos\s+|d[eé]cada de\s+)(\d{2}|\d{4})$/.exec(termo);
     const resultados = dados.filter(item => {
-        const nome = (item.nome || '').toLowerCase();
-        const tipo = (item.tipo || '').toLowerCase();
-        const descricao = (item.descricao || '').toLowerCase();
-        const ano = (item.ano || '').toString();
-        const genero = (item.genero || '').toLowerCase();
-        const relacionados = (item.relacionados || []).join(' ').toLowerCase();
-        
-        return nome.includes(termoBusca) ||
-               tipo.includes(termoBusca) ||
-               descricao.includes(termoBusca) ||
-               ano.includes(termoBusca) ||
-               genero.includes(termoBusca) ||
-               relacionados.includes(termoBusca);
-    });
-    exibirResultados(resultados);
-} 
-
-function exibirResultados(resultados) {
-    let html = '';
-
-    if (resultados.length === 0) {
-        secaoResultados.innerHTML = '<p>Nenhum resultado encontrado.</p>';
-        return;
-    }
- 
-    resultados.forEach(item => {
-        let infoRelacionados = '';
-        if (item.relacionados && item.relacionados.length > 0) {
-            infoRelacionados = `<p><strong>Relacionados:</strong> ${item.relacionados.join(', ')}</p>`;
+        const decada = String(item.decada ?? '');
+        if (buscaDecada && decada === buscaDecada[1]) {
+            return true;
         }
 
-        html += `
-            <article class="card">
-                <h2>${item.nome}</h2>
-                <p><strong>Tipo:</strong> ${item.tipo || 'N/A'}</p>
-                <p><strong>Gênero:</strong> ${item.genero || 'N/A'}</p>
-                <p><strong>Década:</strong> ${item.decada || 'N/A'}</p>
-                ${item.nome_real ? `<p><strong>Nome Real:</strong> ${item.nome_real}</p>` : ''}
-                <p>${item.descricao || ''}</p>
-                ${infoRelacionados}
-                ${item.link ? `<a href="${item.link}" target="_blank" class="saiba-mais">Saiba Mais</a>` : ''}
-            </article>
-        `;
+        const campos = [
+            item.nome, item.tipo, item.descricao, item.ano,
+            item.genero, decada, ...(item.relacionados || [])
+        ];
+        return campos.some(valor => String(valor ?? '').toLowerCase().includes(termo));
     });
- 
-    secaoResultados.innerHTML = html;
+
+    exibirResultados(resultados);
 }
 
-function limparBusca() {
-    const campoBusca = document.getElementById('campo-busca');
-    campoBusca.value = ''; // Limpa o campo de input
-    secaoResultados.innerHTML = ''; // Limpa a seção de resultados
+function adicionarDetalhe(card, rotulo, valor) {
+    const linha = document.createElement('p');
+    const titulo = document.createElement('strong');
+    titulo.textContent = rotulo;
+    linha.append(titulo, ` ${valor}`);
+    card.append(linha);
 }
+
+function exibirResultados(resultados) {
+    if (resultados.length === 0) {
+        const mensagem = document.createElement('p');
+        mensagem.textContent = 'Nenhum resultado encontrado.';
+        secaoResultados.replaceChildren(mensagem);
+        return;
+    }
+
+    const cards = resultados.map(item => {
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        const nome = document.createElement('h2');
+        nome.textContent = item.nome;
+        card.append(nome);
+
+        adicionarDetalhe(card, 'Tipo:', item.tipo || 'N/A');
+        adicionarDetalhe(card, 'Gênero:', item.genero || 'N/A');
+        adicionarDetalhe(card, 'Década:', item.decada || 'N/A');
+        if (item.nome_real) {
+            adicionarDetalhe(card, 'Nome Real:', item.nome_real);
+        }
+
+        const descricao = document.createElement('p');
+        descricao.textContent = item.descricao || '';
+        card.append(descricao);
+
+        if (item.relacionados?.length) {
+            adicionarDetalhe(card, 'Relacionados:', item.relacionados.join(', '));
+        }
+
+        if (item.link) {
+            const link = document.createElement('a');
+            link.href = item.link;
+            if (link.protocol === 'https:' || link.protocol === 'http:') {
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.className = 'saiba-mais';
+                link.textContent = 'Saiba Mais';
+                card.append(link);
+            }
+        }
+        return card;
+    });
+
+    secaoResultados.replaceChildren(...cards);
+}
+
+document.getElementById('caixa-busca').addEventListener('submit', event => {
+    event.preventDefault();
+    iniciarBusca();
+});
+
+document.getElementById('botao-limpar').addEventListener('click', () => {
+    campoBusca.value = '';
+    secaoResultados.replaceChildren();
+});
+
+carregarDados();

@@ -249,13 +249,7 @@ Entre na pasta:
 cd Enciclopedia-Musical
 ```
 
-Abra o arquivo:
-
-```text
-index.html
-```
-
-em seu navegador.
+Sirva a pasta pelo **Live Server** do VS Code ou execute `python -m http.server 8000` se tiver Python 3. Com Python, abra `http://localhost:8000/`. A página carrega `data.json` por HTTP.
 
 ---
 
