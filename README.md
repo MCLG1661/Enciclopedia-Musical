@@ -2,12 +2,12 @@
 
 > **Aplicação web interativa para explorar artistas, estilos, décadas, DJs e festivais a partir de uma base de conhecimento musical em JSON.**
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![JSON](https://img.shields.io/badge/JSON-Data-5E5C5C?style=for-the-badge&logo=json&logoColor=white)
-![Responsive Web Design](https://img.shields.io/badge/Responsive-Web%20Design-0ea5e9)
-![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel)
+![HTML5](docs/badges/badge-972b76a1e9b7e801620d.svg)
+![CSS3](docs/badges/badge-fa27712b692b5cdd136f.svg)
+![JavaScript](docs/badges/badge-f374a07cd7593fb1efac.svg)
+![JSON](docs/badges/badge-72c358e5266a83e513a3.svg)
+![Responsive Web Design](docs/badges/badge-1e28b1e8c4563047b067.svg)
+![Vercel](docs/badges/badge-a57d0063e5aa5af0b87a.svg)
 
 ## English Overview
 
